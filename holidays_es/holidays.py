@@ -5,6 +5,7 @@ import requests
 from bs4 import BeautifulSoup, Tag
 
 from holidays_es import enums, exceptions, models
+from typing import Optional
 
 
 logger = logging.getLogger(__name__)
@@ -39,9 +40,9 @@ class HolidaySpain:
     def __init__(
         self,
         province: enums.Province,
-        year: int | None = None,
+        year: Optional[int] = None,
         min_year: int = 2006,
-        max_year: int | None = None,
+        max_year: Optional[int] = None,
     ) -> None:
         self.min_year: int = min_year
         self.max_year: int = max_year or datetime.datetime.now().year
@@ -50,7 +51,7 @@ class HolidaySpain:
         self.year: int = self._validate_year(year)
         self.holidays: tuple[models.Holiday, ...] = self._fetch_holidays()
 
-    def _validate_year(self, year: int | None = None) -> int:
+    def _validate_year(self, year: Optional[int] = None) -> int:
         year = year or datetime.datetime.now().year
         if year < self.min_year or year > self.max_year:
             raise exceptions.YearError(
@@ -74,7 +75,7 @@ class HolidaySpain:
         soup = BeautifulSoup(content, "html.parser")
         return self._parse_holidays(soup)
 
-    def _get_content(self, url: str) -> bytes | None:
+    def _get_content(self, url: str) -> Optional[bytes]:
         """
         Fetch content of the given URL.
         """
@@ -148,7 +149,7 @@ class HolidaySpain:
         """
         return self._filter_by_scope(enums.Scope.LOCAL)
 
-    def find(self, date: datetime.date) -> models.Holiday | None:
+    def find(self, date: datetime.date) -> Optional[models.Holiday]:
         """
         Find the holiday from the date.
         """
