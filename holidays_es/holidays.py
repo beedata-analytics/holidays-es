@@ -45,7 +45,7 @@ class HolidaySpain:
         max_year: Optional[int] = None,
     ) -> None:
         self.min_year: int = min_year
-        self.max_year: int = max_year or datetime.datetime.now().year
+        self.max_year: int = max_year or (datetime.datetime.now().year + 1)
 
         self.province: str = self._validate_province(province)
         self.year: int = self._validate_year(year)
